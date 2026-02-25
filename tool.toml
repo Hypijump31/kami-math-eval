@@ -1,0 +1,31 @@
+[tool]
+id = "dev.kami.math-eval"
+name = "math-eval"
+version = "0.1.0"
+wasm = "target/wasm32-wasip2/release/math_eval.wasm"
+
+[mcp]
+description = "Evaluate mathematical expressions with optional variables and precision control. Supports +, -, *, /, ^, sqrt, sin, cos, tan, ln, log2, log10, abs, floor, ceil, round, min, max, pow. Constants: pi, e."
+
+[[mcp.arguments]]
+name = "expression"
+type = "string"
+description = "Mathematical expression to evaluate (e.g. '2^10 + sqrt(144) / 3')"
+required = true
+
+[[mcp.arguments]]
+name = "variables"
+type = "object"
+description = "Optional named variables available in the expression (e.g. {\"x\": 42})"
+required = false
+
+[[mcp.arguments]]
+name = "precision"
+type = "number"
+description = "Number of decimal places in formatted result (default: 10)"
+required = false
+
+[security]
+fs_access = "none"
+max_memory_mb = 16
+max_execution_ms = 2000
